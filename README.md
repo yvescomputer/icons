@@ -19,7 +19,7 @@ The package is installed straight from GitHub (it is not on npm). `dist/` and `s
 on install.
 
 ```sh
-pnpm add github:yvescomputer/icons#v0.2.0
+pnpm add github:yvescomputer/icons#v0.2.1
 ```
 
 React is an optional peer dependency (18 or later), needed only for `@yvescomputer/icons/react`.

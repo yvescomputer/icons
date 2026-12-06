@@ -1,6 +1,6 @@
 {
   "name": "@yvescomputer/icons",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Yves Computer Company's pixel icons on Departure Mono's 11px grid: SVG files, a sprite, plain data with toSvg(), and React components.",
   "license": "MIT",
   "author": "Yves Computer Company",
