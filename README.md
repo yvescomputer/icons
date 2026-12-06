@@ -19,7 +19,7 @@ The package is installed straight from GitHub (it is not on npm). `dist/` and `s
 on install.
 
 ```sh
-pnpm add github:yvescomputer/icons#v0.2.1
+pnpm add github:yvescomputer/icons#v0.3.0
 ```
 
 React is an optional peer dependency (18 or later), needed only for `@yvescomputer/icons/react`.
@@ -176,10 +176,13 @@ Icons are drawn as text. `icons/<name>.txt` (kebab-case) is 11 rows of 11 charac
 | `send` | `SendIcon` | `send` |
 | `settings` | `SettingsIcon` | `settings` |
 | `share` | `ShareIcon` | `share` |
+| `sheet` | `SheetIcon` | `sheet` |
 | `shield` | `ShieldIcon` | `shield` |
 | `sidebar` | `SidebarIcon` | `sidebar` |
 | `sliders` | `SlidersIcon` | `sliders` |
 | `sparkle` | `SparkleIcon` | `sparkle` |
+| `square` | `SquareIcon` | `square` |
+| `square-dot` | `SquareDotIcon` | `squareDot` |
 | `star` | `StarIcon` | `star` |
 | `stop` | `StopIcon` | `stop` |
 | `sun` | `SunIcon` | `sun` |

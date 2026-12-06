@@ -3,7 +3,7 @@
 export type IconElement = 'path';
 /** An icon's shapes: element name and attributes, in whole pixels on an 11 by 11 grid. */
 export type IconNode = readonly (readonly [IconElement, Readonly<Record<string, string>>])[];
-export type IconName = "activity" | "alert-circle" | "alert-triangle" | "archive" | "arrow-down" | "arrow-left" | "arrow-right" | "arrow-up" | "arrow-up-right" | "bell" | "bell-off" | "bolt" | "bookmark" | "bot" | "browser" | "calendar" | "camera" | "check" | "check-circle" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "chevrons-up-down" | "circle" | "circle-dot" | "clock" | "close" | "cloud" | "code" | "copy" | "cursor" | "download" | "edit" | "external" | "eye" | "eye-off" | "file" | "file-text" | "filter" | "folder" | "globe" | "grid" | "heart" | "help-circle" | "home" | "image" | "inbox" | "info" | "key" | "keyboard" | "link" | "list" | "loader" | "lock" | "log-out" | "mail" | "map-pin" | "menu" | "message" | "mic" | "mic-off" | "minus" | "monitor" | "moon" | "more-horizontal" | "more-vertical" | "panel" | "paperclip" | "pause" | "phone" | "phone-off" | "play" | "plug" | "plus" | "power" | "redo" | "refresh" | "search" | "send" | "settings" | "share" | "shield" | "sidebar" | "sliders" | "sparkle" | "star" | "stop" | "sun" | "terminal" | "trash" | "undo" | "unlock" | "upload" | "user" | "users" | "vault" | "video" | "volume" | "volume-off" | "wave" | "x-circle";
+export type IconName = "activity" | "alert-circle" | "alert-triangle" | "archive" | "arrow-down" | "arrow-left" | "arrow-right" | "arrow-up" | "arrow-up-right" | "bell" | "bell-off" | "bolt" | "bookmark" | "bot" | "browser" | "calendar" | "camera" | "check" | "check-circle" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "chevrons-up-down" | "circle" | "circle-dot" | "clock" | "close" | "cloud" | "code" | "copy" | "cursor" | "download" | "edit" | "external" | "eye" | "eye-off" | "file" | "file-text" | "filter" | "folder" | "globe" | "grid" | "heart" | "help-circle" | "home" | "image" | "inbox" | "info" | "key" | "keyboard" | "link" | "list" | "loader" | "lock" | "log-out" | "mail" | "map-pin" | "menu" | "message" | "mic" | "mic-off" | "minus" | "monitor" | "moon" | "more-horizontal" | "more-vertical" | "panel" | "paperclip" | "pause" | "phone" | "phone-off" | "play" | "plug" | "plus" | "power" | "redo" | "refresh" | "search" | "send" | "settings" | "share" | "sheet" | "shield" | "sidebar" | "sliders" | "sparkle" | "square" | "square-dot" | "star" | "stop" | "sun" | "terminal" | "trash" | "undo" | "unlock" | "upload" | "user" | "users" | "vault" | "video" | "volume" | "volume-off" | "wave" | "x-circle";
 
 /** Pixels per side of every icon (11). */
 export declare const gridSize: number;
@@ -91,10 +91,13 @@ export declare const search: IconNode;
 export declare const send: IconNode;
 export declare const settings: IconNode;
 export declare const share: IconNode;
+export declare const sheet: IconNode;
 export declare const shield: IconNode;
 export declare const sidebar: IconNode;
 export declare const sliders: IconNode;
 export declare const sparkle: IconNode;
+export declare const square: IconNode;
+export declare const squareDot: IconNode;
 export declare const star: IconNode;
 export declare const stop: IconNode;
 export declare const sun: IconNode;

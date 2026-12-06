@@ -88,10 +88,13 @@ export const search = [["path",{"d":"M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v
 export const send = [["path",{"d":"M1 1h1v1h-1zM1 2h3v1h-3zM1 3h1v2h-1zM4 3h2v1h-2zM6 4h2v1h-2zM1 5h4v1h-4zM8 5h2v1h-2zM1 6h1v2h-1zM6 6h2v1h-2zM4 7h2v1h-2zM1 8h3v1h-3zM1 9h1v1h-1z"}]];
 export const settings = [["path",{"d":"M5 1h1v1h-1zM2 2h1v1h-1zM4 2h3v1h-3zM8 2h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM1 5h2v1h-2zM4 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM4 8h3v1h-3zM8 8h1v1h-1zM5 9h1v1h-1z"}]];
 export const share = [["path",{"d":"M5 1h1v1h-1zM4 2h3v1h-3zM3 3h1v1h-1zM5 3h1v4h-1zM7 3h1v1h-1zM1 5h2v1h-2zM8 5h2v1h-2zM1 6h1v3h-1zM9 6h1v3h-1zM1 9h9v1h-9z"}]];
+export const sheet = [["path",{"d":"M2 1h7v1h-7zM1 2h1v1h-1zM9 2h1v1h-1zM1 3h9v1h-9zM1 4h1v5h-1zM9 4h1v5h-1zM2 9h7v1h-7z"}]];
 export const shield = [["path",{"d":"M4 1h3v1h-3zM1 2h3v1h-3zM7 2h3v1h-3zM1 3h1v3h-1zM9 3h1v3h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM5 9h1v1h-1z"}]];
 export const sidebar = [["path",{"d":"M2 1h7v1h-7zM1 2h1v7h-1zM4 2h1v7h-1zM9 2h1v7h-1zM2 9h7v1h-7z"}]];
 export const sliders = [["path",{"d":"M6 2h2v1h-2zM1 3h9v1h-9zM6 4h2v1h-2zM3 6h2v1h-2zM1 7h9v1h-9zM3 8h2v1h-2z"}]];
 export const sparkle = [["path",{"d":"M5 1h1v2h-1zM4 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM1 5h2v1h-2zM8 5h2v1h-2zM3 6h1v1h-1zM7 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM5 8h1v2h-1z"}]];
+export const square = [["path",{"d":"M2 1h7v1h-7zM1 2h1v7h-1zM9 2h1v7h-1zM2 9h7v1h-7z"}]];
+export const squareDot = [["path",{"d":"M2 1h7v1h-7zM1 2h1v7h-1zM9 2h1v7h-1zM4 4h3v3h-3zM2 9h7v1h-7z"}]];
 export const star = [["path",{"d":"M5 1h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM1 3h3v1h-3zM7 3h3v1h-3zM2 4h1v1h-1zM8 4h1v1h-1zM3 5h1v2h-1zM7 5h1v2h-1zM2 7h1v2h-1zM5 7h1v1h-1zM8 7h1v2h-1zM4 8h1v1h-1zM6 8h1v1h-1zM2 9h2v1h-2zM7 9h2v1h-2z"}]];
 export const stop = [["path",{"d":"M4 3h3v1h-3zM3 4h5v3h-5zM4 7h3v1h-3z"}]];
 export const sun = [["path",{"d":"M5 1h1v1h-1zM2 2h1v1h-1zM8 2h1v1h-1zM4 3h3v1h-3zM3 4h1v3h-1zM7 4h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM4 7h3v1h-3zM2 8h1v1h-1zM8 8h1v1h-1zM5 9h1v1h-1z"}]];
@@ -193,10 +196,13 @@ export const icons = {
   "send": send,
   "settings": settings,
   "share": share,
+  "sheet": sheet,
   "shield": shield,
   "sidebar": sidebar,
   "sliders": sliders,
   "sparkle": sparkle,
+  "square": square,
+  "square-dot": squareDot,
   "star": star,
   "stop": stop,
   "sun": sun,
@@ -215,7 +221,7 @@ export const icons = {
   "x-circle": xCircle,
 };
 
-export const iconNames = ["activity","alert-circle","alert-triangle","archive","arrow-down","arrow-left","arrow-right","arrow-up","arrow-up-right","bell","bell-off","bolt","bookmark","bot","browser","calendar","camera","check","check-circle","chevron-down","chevron-left","chevron-right","chevron-up","chevrons-up-down","circle","circle-dot","clock","close","cloud","code","copy","cursor","download","edit","external","eye","eye-off","file","file-text","filter","folder","globe","grid","heart","help-circle","home","image","inbox","info","key","keyboard","link","list","loader","lock","log-out","mail","map-pin","menu","message","mic","mic-off","minus","monitor","moon","more-horizontal","more-vertical","panel","paperclip","pause","phone","phone-off","play","plug","plus","power","redo","refresh","search","send","settings","share","shield","sidebar","sliders","sparkle","star","stop","sun","terminal","trash","undo","unlock","upload","user","users","vault","video","volume","volume-off","wave","x-circle"];
+export const iconNames = ["activity","alert-circle","alert-triangle","archive","arrow-down","arrow-left","arrow-right","arrow-up","arrow-up-right","bell","bell-off","bolt","bookmark","bot","browser","calendar","camera","check","check-circle","chevron-down","chevron-left","chevron-right","chevron-up","chevrons-up-down","circle","circle-dot","clock","close","cloud","code","copy","cursor","download","edit","external","eye","eye-off","file","file-text","filter","folder","globe","grid","heart","help-circle","home","image","inbox","info","key","keyboard","link","list","loader","lock","log-out","mail","map-pin","menu","message","mic","mic-off","minus","monitor","moon","more-horizontal","more-vertical","panel","paperclip","pause","phone","phone-off","play","plug","plus","power","redo","refresh","search","send","settings","share","sheet","shield","sidebar","sliders","sparkle","square","square-dot","star","stop","sun","terminal","trash","undo","unlock","upload","user","users","vault","video","volume","volume-off","wave","x-circle"];
 
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
