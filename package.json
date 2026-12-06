@@ -1,7 +1,7 @@
 {
   "name": "@yvescomputer/icons",
-  "version": "0.1.0",
-  "description": "Yves Computer Company's icons: 16px line icons in currentColor, as SVG files, a sprite, plain data with toSvg(), and React components.",
+  "version": "0.2.0",
+  "description": "Yves Computer Company's pixel icons on Departure Mono's 11px grid: SVG files, a sprite, plain data with toSvg(), and React components.",
   "license": "MIT",
   "author": "Yves Computer Company",
   "type": "module",
@@ -18,11 +18,12 @@
       "default": "./dist/react.js"
     },
     "./sprite.svg": "./dist/sprite.svg",
-    "./svg/*": "./icons/*",
+    "./svg/*": "./svg/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "svg",
     "icons"
   ],
   "scripts": {
@@ -62,6 +63,9 @@
   "keywords": [
     "icons",
     "svg",
+    "pixel",
+    "pixel-art",
+    "departure-mono",
     "react",
     "sprite",
     "yves-computer"

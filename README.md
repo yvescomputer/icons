@@ -1,20 +1,30 @@
 # @yvescomputer/icons
 
-Line icons for Yves Computer Company's products, drawn for the MONO brand: monochrome, quiet and precise. Every icon
-sits on a 16 by 16 grid with a 1.5px stroke and round caps and joins, and is painted in `currentColor`, so it takes the
-color of the text around it in light and dark themes.
+Pixel icons for Yves Computer Company's products, drawn on the same grid as Departure Mono, the brand's only typeface.
+Each icon is one 11px em: 11 by 11 whole pixels, 1px strokes, stair-stepped diagonals and 1px cut corners, never
+anti-aliased. Icons fill with `currentColor`, so they take the color of the text around them in light and dark themes.
 
 ![All icons](preview.svg)
 
+## Sizes
+
+Render icons at whole multiples of 11, like the font: **11, 22, 33, 44**. Then every icon pixel is a whole number of
+screen pixels and stays square. The default is 22, the size for buttons and rows; 11 sits inline with 11px text.
+Other sizes still render (`shape-rendering: crispEdges` keeps them sharp), but some pixels come out a pixel wider than
+others.
+
 ## Install
 
-The package is installed straight from GitHub (it is not on npm). `dist/` is committed, so nothing builds on install.
+The package is installed straight from GitHub (it is not on npm). `dist/` and `svg/` are committed, so nothing builds
+on install.
 
 ```sh
-pnpm add github:yvescomputer/icons#v0.1.0
+pnpm add github:yvescomputer/icons#v0.2.0
 ```
 
 React is an optional peer dependency (18 or later), needed only for `@yvescomputer/icons/react`.
+
+The earlier line icons (16px grid, 1.5px strokes) remain at `#v0.1.0`.
 
 ## Use
 
@@ -24,43 +34,57 @@ React is an optional peer dependency (18 or later), needed only for `@yvescomput
 import { ArrowUpIcon, Icon } from '@yvescomputer/icons/react';
 import { icons } from '@yvescomputer/icons';
 
-<ArrowUpIcon />                                 // 16px, aria-hidden
-<ArrowUpIcon size={20} className="text-muted" />
+<ArrowUpIcon />                                 // 22px, aria-hidden
+<ArrowUpIcon size={11} className="text-muted" />
 <ArrowUpIcon title="Send" />                    // role="img" with a <title>
 <Icon icon={icons[name]} />                     // an icon picked at runtime
 ```
 
-Components take every SVG prop and forward their ref to the `<svg>`. `size` sets width and height (default 16).
-`strokeWidth` defaults to 1.5; the stroke scales with the size, so at 24px it draws as 2.25px.
+Components take every SVG prop and forward their ref to the `<svg>`. `size` sets width and height.
 
 ### Without a framework
 
 ```ts
 import { arrowUp, toSvg } from '@yvescomputer/icons';
 
-element.innerHTML = toSvg(arrowUp, { size: 20, className: 'icon' });
+element.innerHTML = toSvg(arrowUp, { size: 33, className: 'icon' });
 ```
 
-Each icon is also exported as data (`[element, attributes][]`) to render however you like.
+Each icon is also exported as data (`[element, attributes][]`, one path of whole-pixel rectangles) to render however
+you like. `gridSize` is 11.
 
 ### SVG files and the sprite
 
-The source files ship as they are, at `@yvescomputer/icons/svg/<name>.svg`. `@yvescomputer/icons/sprite.svg` holds
-every icon as a `<symbol id="icon-<name>">`:
+Every icon ships as `@yvescomputer/icons/svg/<name>.svg`. `@yvescomputer/icons/sprite.svg` holds every icon as a
+`<symbol id="icon-<name>">`:
 
 ```html
-<svg width="16" height="16"><use href="/sprite.svg#icon-arrow-up" /></svg>
+<svg width="22" height="22"><use href="/sprite.svg#icon-arrow-up" /></svg>
 ```
 
 ## Drawing an icon
 
-1. Add `icons/<name>.svg` (kebab-case), in the same form as the others: the standard root tag, then one shape per line.
-   Only `path`, `circle`, `ellipse`, `rect` and `line` are allowed, with `fill`/`stroke` limited to `currentColor` or
-   `none`. Use `fill="currentColor"` for solid marks such as dots, and keep shapes about 2px inside the edge
-   (1.5px at most).
-2. Run `pnpm build`. It checks every file against those rules and regenerates `dist/`, `preview.svg` and the table
-   below.
-3. Look at the icon in `preview.svg` at 2x and at 16px, next to its neighbours, before you commit.
+Icons are drawn as text. `icons/<name>.txt` (kebab-case) is 11 rows of 11 characters, `#` for a pixel and `.` for none:
+
+```
+...........
+.....#.....
+....###....
+...#.#.#...
+..#..#..#..
+.....#.....
+.....#.....
+.....#.....
+.....#.....
+.....#.....
+...........
+```
+
+1. Draw like the font does: 1px lines, diagonals as single-pixel steps, corners cut by one pixel (`.###.` over
+   `#...#`), circles from the same few shapes as the other icons. Keep a one-pixel margin unless the shape needs the
+   full width, and center on column and row 5.
+2. Run `pnpm build`. It checks every grid and regenerates `svg/`, `dist/`, `preview.svg` and the table below.
+3. Look at the icon in `preview.svg` next to its neighbours, at 3x and at 22px, before you commit.
 
 `pnpm check` runs everything CI runs: the build is up to date, Biome, the type declarations and the tests.
 

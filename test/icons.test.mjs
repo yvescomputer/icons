@@ -8,40 +8,79 @@ import * as data from '../dist/index.js';
 import * as react from '../dist/react.js';
 
 const root = join(import.meta.dirname, '..');
-const files = readdirSync(join(root, 'icons'))
-  .filter((f) => f.endsWith('.svg'))
+const names = readdirSync(join(root, 'icons'))
+  .filter((f) => f.endsWith('.txt'))
   .map((f) => f.slice(0, -4))
   .sort();
+const grid = (name) =>
+  readFileSync(join(root, 'icons', `${name}.txt`), 'utf8')
+    .trimEnd()
+    .split('\n');
 const components = Object.fromEntries(Object.entries(react));
 const pascal = (name) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
 
-test('every SVG file is exported as data, by name and as a React component', () => {
-  assert.deepEqual([...data.iconNames], files);
-  assert.deepEqual(Object.keys(data.icons), files);
-  for (const name of files) {
-    assert.ok(data.icons[name].length > 0, name);
+/** Paints a generated path back onto an 11x11 grid, failing on anything but whole-pixel rectangles. */
+function paint(d) {
+  const rows = Array.from({ length: 11 }, () => Array(11).fill('.'));
+  const rect = /M(\d+) (\d+)h(\d+)v(\d+)h-(\d+)z/y;
+  let m;
+  for (rect.lastIndex = 0; rect.lastIndex < d.length; ) {
+    m = rect.exec(d);
+    assert.ok(m, `unexpected path data at ${rect.lastIndex}: ${d}`);
+    const [x, y, w, h, back] = m.slice(1).map(Number);
+    assert.equal(back, w);
+    for (let j = y; j < y + h; j++)
+      for (let i = x; i < x + w; i++) {
+        assert.equal(rows[j][i], '.', `pixel ${i},${j} drawn twice`);
+        rows[j][i] = '#';
+      }
+  }
+  return rows.map((r) => r.join(''));
+}
+
+test('every grid is exported as data, by name and as a React component', () => {
+  assert.equal(names.length >= 100, true);
+  assert.deepEqual([...data.iconNames], names);
+  assert.deepEqual(Object.keys(data.icons), names);
+  assert.equal(data.gridSize, 11);
+  for (const name of names) {
     assert.equal(typeof components[`${pascal(name)}Icon`], 'object', `${pascal(name)}Icon`);
     assert.equal(components[`${pascal(name)}Icon`].displayName, `${pascal(name)}Icon`);
   }
 });
 
-test('the icons Senji drew by hand keep their exact geometry', () => {
-  assert.deepEqual(data.plus, [['path', { d: 'M8 3v10M3 8h10' }]]);
-  assert.deepEqual(data.arrowUp, [['path', { d: 'M8 13V3M3.5 7.5 8 3l4.5 4.5' }]]);
-  assert.deepEqual(data.wave, [['path', { d: 'M2.5 7v2M5.25 5v6M8 3v10M10.75 5v6M13.5 7v2' }]]);
-  assert.deepEqual(data.stop, [
-    ['rect', { x: '4', y: '4', width: '8', height: '8', rx: '1.5', fill: 'currentColor', stroke: 'none' }],
-  ]);
+test('each icon draws exactly the pixels of its grid, once each', () => {
+  for (const name of names) {
+    const [[tag, { d }], ...rest] = data.icons[name];
+    assert.equal(tag, 'path');
+    assert.equal(rest.length, 0);
+    assert.deepEqual(paint(d), grid(name), name);
+  }
+});
+
+test('the SVG files and the sprite carry the same paths', () => {
+  const sprite = readFileSync(join(root, 'dist/sprite.svg'), 'utf8');
+  for (const name of names) {
+    const { d } = data.icons[name][0][1];
+    assert.equal(
+      readFileSync(join(root, 'svg', `${name}.svg`), 'utf8'),
+      `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges"><path d="${d}"/></svg>\n`,
+    );
+    assert.ok(sprite.includes(`<symbol id="icon-${name}" viewBox="0 0 11 11"`), name);
+    assert.ok(sprite.includes(`<path d="${d}"/>`), name);
+  }
 });
 
 test('toSvg hides decorative icons and labels titled ones', () => {
   const plain = data.toSvg(data.plus);
-  assert.match(plain, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="16" height="16" viewBox="0 0 16 16"/);
+  assert.match(
+    plain,
+    /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges"/,
+  );
   assert.match(plain, /aria-hidden="true"/);
-  assert.match(plain, /<path d="M8 3v10M3 8h10"\/><\/svg>$/);
 
-  const titled = data.toSvg(data.plus, { size: 24, title: 'Add <file>', className: 'i', attributes: { 'data-x': 1 } });
-  assert.match(titled, /width="24" height="24"/);
+  const titled = data.toSvg(data.plus, { size: 33, title: 'Add <file>', className: 'i', attributes: { 'data-x': 1 } });
+  assert.match(titled, /width="33" height="33"/);
   assert.match(titled, /role="img"/);
   assert.doesNotMatch(titled, /aria-hidden/);
   assert.match(titled, /<title>Add &lt;file&gt;<\/title>/);
@@ -50,18 +89,14 @@ test('toSvg hides decorative icons and labels titled ones', () => {
 });
 
 test('React components render the same SVG and pass props through', () => {
-  const html = renderToStaticMarkup(createElement(react.PlusIcon, { className: 'c', size: 20 }));
+  const { d } = data.plus[0][1];
+  const html = renderToStaticMarkup(createElement(react.PlusIcon, { className: 'c', size: 44 }));
   assert.equal(
     html,
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="c"><path d="M8 3v10M3 8h10"></path></svg>',
+    `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false" class="c"><path d="${d}"></path></svg>`,
   );
   const titled = renderToStaticMarkup(createElement(react.Icon, { icon: data.icons.check, title: 'Done' }));
+  assert.match(titled, /width="22"/);
   assert.match(titled, /role="img"/);
-  assert.match(titled, /<title>Done<\/title><path d="M3 8.5 6.5 12 13 4.5"><\/path>/);
-});
-
-test('the sprite has one symbol per icon', () => {
-  const sprite = readFileSync(join(root, 'dist/sprite.svg'), 'utf8');
-  const ids = [...sprite.matchAll(/<symbol id="icon-([a-z0-9-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, files);
+  assert.match(titled, /<title>Done<\/title><path d="/);
 });

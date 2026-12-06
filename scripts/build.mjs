@@ -1,78 +1,67 @@
 #!/usr/bin/env node
-// Reads icons/*.svg (the source of truth), validates every file against the grid rules, and writes:
+// Reads icons/*.txt (the source of truth: 11 rows of 11 pixels, '#' on and '.' off), validates every grid, and writes:
+//   svg/<name>.svg                   one crisp SVG per icon, a single path of whole pixels
 //   dist/index.js, dist/index.d.ts   icon data, iconNames, toSvg()
 //   dist/react.js, dist/react.d.ts   one React component per icon, plus <Icon icon={...} />
 //   dist/sprite.svg                  every icon as a <symbol id="icon-<name>">
 //   preview.svg                      the contact sheet shown in the README (light and dark)
 //   README.md                        the icon table between the ICONS markers
 // `--check` builds in memory and fails if any output on disk is out of date (CI runs this).
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const root = join(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
 
-const ROOT_TAG =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
-const TAGS = {
-  path: ['d'],
-  circle: ['cx', 'cy', 'r'],
-  ellipse: ['cx', 'cy', 'rx', 'ry'],
-  rect: ['x', 'y', 'width', 'height', 'rx'],
-  line: ['x1', 'y1', 'x2', 'y2'],
-};
-const PAINT = ['fill', 'stroke'];
-const PAINT_VALUES = ['currentColor', 'none'];
+/** Departure Mono's grid: one icon is one 11px em, drawn in whole pixels. */
+const GRID = 11;
+const SIZE = 22;
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
 const problems = [];
 const fail = (file, message) => problems.push(`icons/${file}: ${message}`);
 
 function parse(file, text) {
-  const lines = text.split('\n');
-  if (lines[0] !== ROOT_TAG) fail(file, 'the root <svg> must be exactly the standard 16px root tag');
-  if (lines.at(-1) !== '' || lines.at(-2) !== '</svg>') fail(file, 'must end with </svg> and a newline');
-  const nodes = [];
-  for (const line of lines.slice(1, -2)) {
-    const m = /^ {2}<([a-z]+)((?: [a-z0-9]+="[^"]*")+)\/>$/.exec(line);
-    if (!m) {
-      fail(file, `unexpected line: ${line.trim()}`);
-      continue;
-    }
-    const [, tag, rest] = m;
-    const allowed = TAGS[tag];
-    if (!allowed) {
-      fail(file, `<${tag}> is not allowed (use ${Object.keys(TAGS).join(', ')})`);
-      continue;
-    }
-    const attrs = {};
-    for (const [, key, value] of rest.matchAll(/ ([a-z0-9]+)="([^"]*)"/g)) {
-      if (PAINT.includes(key)) {
-        if (!PAINT_VALUES.includes(value)) fail(file, `${key}="${value}": only currentColor or none`);
-      } else if (!allowed.includes(key)) {
-        fail(file, `<${tag} ${key}> is not allowed`);
-      } else if (key === 'd') {
-        if (!/^[MmLlHhVvCcSsQqAaZz0-9.,\s-]+$/.test(value)) fail(file, `path data has unexpected characters`);
-      } else {
-        const num = Number(value);
-        if (!Number.isFinite(num) || num < 0 || num > 16) fail(file, `${key}="${value}" is off the 16px grid`);
-      }
-      attrs[key] = value;
-    }
-    nodes.push([tag, attrs]);
-  }
-  if (nodes.length === 0) fail(file, 'has no shapes');
-  return nodes;
+  const rows = text.split('\n');
+  if (rows.at(-1) !== '') fail(file, 'must end with a newline');
+  rows.pop();
+  if (rows.length !== GRID) fail(file, `must have ${GRID} rows, has ${rows.length}`);
+  rows.forEach((row, y) => {
+    if (row.length !== GRID || !/^[#.]+$/.test(row)) fail(file, `row ${y + 1} must be ${GRID} of '#' or '.'`);
+  });
+  if (!rows.some((row) => row.includes('#'))) fail(file, 'has no pixels');
+  return rows;
 }
 
-const files = readdirSync(join(root, 'icons'))
-  .filter((f) => f.endsWith('.svg'))
-  .sort((a, b) => (a.slice(0, -4) < b.slice(0, -4) ? -1 : 1));
-const icons = files.map((file) => {
-  const name = file.slice(0, -4);
-  if (!NAME.test(name)) fail(file, 'file names are kebab-case');
-  return { name, nodes: parse(file, readFileSync(join(root, 'icons', file), 'utf8')) };
-});
+/** Whole-pixel rectangles: runs on each row, merged down while the run below is identical. */
+function pathOf(rows) {
+  const rects = [];
+  let open = new Map();
+  for (let y = 0; y <= rows.length; y++) {
+    const next = new Map();
+    for (const m of (rows[y] ?? '').matchAll(/#+/g)) {
+      const key = `${m.index},${m[0].length}`;
+      next.set(key, open.get(key) ?? { x: m.index, w: m[0].length, y, h: 0 });
+    }
+    for (const [key, rect] of open) if (!next.has(key)) rects.push(rect);
+    for (const rect of next.values()) rect.h++;
+    open = next;
+  }
+  rects.sort((a, b) => a.y - b.y || a.x - b.x);
+  return rects.map(({ x, y, w, h }) => `M${x} ${y}h${w}v${h}h-${w}z`).join('');
+}
+
+const sources = readdirSync(join(root, 'icons'));
+for (const f of sources) if (!f.endsWith('.txt')) fail(f, 'only .txt grids belong here');
+const icons = sources
+  .filter((f) => f.endsWith('.txt'))
+  .map((file) => {
+    const name = file.slice(0, -4);
+    if (!NAME.test(name)) fail(file, 'file names are kebab-case');
+    const rows = parse(file, readFileSync(join(root, 'icons', file), 'utf8'));
+    return { name, nodes: [['path', { d: pathOf(rows) }]] };
+  })
+  .sort((a, b) => (a.name < b.name ? -1 : 1));
 if (problems.length > 0) {
   console.error(problems.join('\n'));
   process.exit(1);
@@ -81,33 +70,31 @@ if (problems.length > 0) {
 const camel = (name) => name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 const pascal = (name) => camel(name).replace(/^[a-z]/, (c) => c.toUpperCase());
 const json = (v) => JSON.stringify(v);
-const HEADER = '// Generated by scripts/build.mjs from icons/*.svg. Do not edit.\n';
+const HEADER = '// Generated by scripts/build.mjs from icons/*.txt. Do not edit.\n';
 const ATTRS = {
   xmlns: 'http://www.w3.org/2000/svg',
-  width: '16',
-  height: '16',
-  viewBox: '0 0 16 16',
-  fill: 'none',
-  stroke: 'currentColor',
-  'stroke-width': '1.5',
-  'stroke-linecap': 'round',
-  'stroke-linejoin': 'round',
+  width: String(SIZE),
+  height: String(SIZE),
+  viewBox: `0 0 ${GRID} ${GRID}`,
+  fill: 'currentColor',
+  'shape-rendering': 'crispEdges',
 };
-const svgOf = (nodes) =>
-  nodes
-    .map(
-      ([tag, a]) =>
-        `<${tag} ${Object.entries(a)
-          .map(([k, v]) => `${k}="${v}"`)
-          .join(' ')}/>`,
-    )
-    .join('');
+const attrList = (attrs) =>
+  Object.entries(attrs)
+    .map(([k, v]) => `${k}="${v}"`)
+    .join(' ');
+const svgOf = (nodes) => nodes.map(([tag, a]) => `<${tag} ${attrList(a)}/>`).join('');
 
 const outputs = new Map();
+
+for (const { name, nodes } of icons) outputs.set(`svg/${name}.svg`, `<svg ${attrList(ATTRS)}>${svgOf(nodes)}</svg>\n`);
 
 outputs.set(
   'dist/index.js',
   `${HEADER}
+/** Pixels per side of every icon. Render at whole multiples (11, 22, 33, 44) to keep every pixel square. */
+export const gridSize = ${GRID};
+
 /** The attributes every icon's root <svg> carries. */
 export const defaultAttributes = Object.freeze(${json(ATTRS)});
 
@@ -123,12 +110,11 @@ export const iconNames = ${json(icons.map((i) => i.name))};
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /** An icon as an SVG string, for markup outside React. */
-export function toSvg(icon, { size = 16, strokeWidth = 1.5, title, className, attributes = {} } = {}) {
+export function toSvg(icon, { size = ${SIZE}, title, className, attributes = {} } = {}) {
   const attrs = {
     ...defaultAttributes,
     width: size,
     height: size,
-    'stroke-width': strokeWidth,
     ...(className ? { class: className } : {}),
     ...(title ? { role: 'img' } : { 'aria-hidden': 'true', focusable: 'false' }),
     ...attributes,
@@ -147,11 +133,13 @@ export function toSvg(icon, { size = 16, strokeWidth = 1.5, title, className, at
 outputs.set(
   'dist/index.d.ts',
   `${HEADER}
-export type IconElement = 'path' | 'circle' | 'ellipse' | 'rect' | 'line';
-/** An icon's shapes: element name and attributes, drawn on a 16 by 16 grid. */
+export type IconElement = 'path';
+/** An icon's shapes: element name and attributes, in whole pixels on an 11 by 11 grid. */
 export type IconNode = readonly (readonly [IconElement, Readonly<Record<string, string>>])[];
 export type IconName = ${icons.map((i) => json(i.name)).join(' | ')};
 
+/** Pixels per side of every icon (11). */
+export declare const gridSize: number;
 export declare const defaultAttributes: Readonly<Record<string, string>>;
 
 ${icons.map(({ name }) => `export declare const ${camel(name)}: IconNode;`).join('\n')}
@@ -160,10 +148,8 @@ export declare const icons: Readonly<Record<IconName, IconNode>>;
 export declare const iconNames: readonly IconName[];
 
 export interface ToSvgOptions {
-  /** Width and height in pixels. Default 16. */
+  /** Width and height in pixels. Default ${SIZE}. Use a multiple of 11 so every pixel stays square. */
   size?: number | string;
-  /** Default 1.5. The stroke scales with size. */
-  strokeWidth?: number | string;
   /** Gives the icon role="img" and a <title>. Without it the icon is aria-hidden. */
   title?: string;
   className?: string;
@@ -180,7 +166,7 @@ outputs.set(
 import { createElement, forwardRef } from 'react';
 import { ${icons.map((i) => camel(i.name)).join(', ')} } from './index.js';
 
-const render = (icon, { size = 16, strokeWidth = 1.5, title, children, ...rest }, ref) =>
+const render = (icon, { size = ${SIZE}, title, children, ...rest }, ref) =>
   createElement(
     'svg',
     {
@@ -188,12 +174,9 @@ const render = (icon, { size = 16, strokeWidth = 1.5, title, children, ...rest }
       xmlns: 'http://www.w3.org/2000/svg',
       width: size,
       height: size,
-      viewBox: '0 0 16 16',
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth,
-      strokeLinecap: 'round',
-      strokeLinejoin: 'round',
+      viewBox: '0 0 ${GRID} ${GRID}',
+      fill: 'currentColor',
+      shapeRendering: 'crispEdges',
       ...(title ? { role: 'img' } : { 'aria-hidden': true, focusable: 'false' }),
       ...rest,
     },
@@ -224,10 +207,8 @@ import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
 import type { IconNode } from './index.js';
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
-  /** Width and height in pixels. Default 16. */
+  /** Width and height in pixels. Default ${SIZE}. Use a multiple of 11 so every pixel stays square. */
   size?: number | string;
-  /** Default 1.5. The stroke scales with size. */
-  strokeWidth?: number | string;
   /** Gives the icon role="img" and a <title>. Without it the icon is aria-hidden. */
   title?: string;
 }
@@ -239,32 +220,33 @@ ${icons.map(({ name }) => `export declare const ${pascal(name)}Icon: IconCompone
 `,
 );
 
-const rootAttrs = Object.entries(ATTRS)
-  .filter(([k]) => !['xmlns', 'width', 'height'].includes(k))
-  .map(([k, v]) => `${k}="${v}"`)
-  .join(' ');
+const symbolAttrs = attrList({ viewBox: ATTRS.viewBox, fill: ATTRS.fill, 'shape-rendering': ATTRS['shape-rendering'] });
 outputs.set(
   'dist/sprite.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${icons
-    .map(({ name, nodes }) => `  <symbol id="icon-${name}" ${rootAttrs}>${svgOf(nodes)}</symbol>`)
+    .map(({ name, nodes }) => `  <symbol id="icon-${name}" ${symbolAttrs}>${svgOf(nodes)}</symbol>`)
     .join('\n')}\n</svg>\n`,
 );
 
-// The README contact sheet: icons at 2x on the brand's background, following the reader's color scheme.
+// The README contact sheet: icons at 3x (33px) on the brand's background, following the reader's color scheme.
 const COLS = 12;
 const CELL = 64;
-const rows = Math.ceil(icons.length / COLS);
+const SCALE = 3;
+const sheetRows = Math.ceil(icons.length / COLS);
+const width = COLS * CELL + 32;
+const height = sheetRows * CELL + 32;
+const inset = Math.floor((CELL - GRID * SCALE) / 2);
 outputs.set(
   'preview.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${COLS * CELL + 32}" height="${rows * CELL + 32}" viewBox="0 0 ${COLS * CELL + 32} ${rows * CELL + 32}">
-<style>rect.bg{fill:#f4f3f0}g.i{color:#15161a}@media (prefers-color-scheme:dark){rect.bg{fill:#0c0d0f}g.i{color:#ececed}}</style>
-<rect class="bg" width="100%" height="100%" rx="12"/>
-<g class="i" ${rootAttrs}>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" shape-rendering="crispEdges">
+<style>rect.bg{fill:#f4f3f0}g.i{fill:#15161a}@media (prefers-color-scheme:dark){rect.bg{fill:#0c0d0f}g.i{fill:#ececed}}</style>
+<rect class="bg" width="100%" height="100%"/>
+<g class="i">
 ${icons
   .map(({ name, nodes }, i) => {
-    const x = 16 + (i % COLS) * CELL + 16;
-    const y = 16 + Math.floor(i / COLS) * CELL + 16;
-    return `<g transform="translate(${x} ${y}) scale(2)"><title>${name}</title>${svgOf(nodes)}</g>`;
+    const x = 16 + (i % COLS) * CELL + inset;
+    const y = 16 + Math.floor(i / COLS) * CELL + inset;
+    return `<g transform="translate(${x} ${y}) scale(${SCALE})"><title>${name}</title>${svgOf(nodes)}</g>`;
   })
   .join('\n')}
 </g>
@@ -272,8 +254,7 @@ ${icons
 `,
 );
 
-const readmePath = 'README.md';
-const readme = readFileSync(join(root, readmePath), 'utf8');
+const readme = readFileSync(join(root, 'README.md'), 'utf8');
 const START = '<!-- ICONS:START -->';
 const END = '<!-- ICONS:END -->';
 const table = [
@@ -287,9 +268,23 @@ if (startAt < 0 || endAt < startAt) {
   console.error(`README.md needs ${START} and ${END} markers`);
   process.exit(1);
 }
-outputs.set(readmePath, `${readme.slice(0, startAt + START.length)}\n\n${table}\n\n${readme.slice(endAt)}`);
+outputs.set('README.md', `${readme.slice(0, startAt + START.length)}\n\n${table}\n\n${readme.slice(endAt)}`);
 
 let stale = 0;
+const report = (message) => {
+  console.error(message);
+  stale++;
+};
+const expectedSvgs = new Set(icons.map(({ name }) => `${name}.svg`));
+let existingSvgs = [];
+try {
+  existingSvgs = readdirSync(join(root, 'svg'));
+} catch {}
+for (const f of existingSvgs) {
+  if (expectedSvgs.has(f)) continue;
+  if (check) report(`svg/${f} has no grid in icons/; run pnpm build`);
+  else rmSync(join(root, 'svg', f));
+}
 for (const [path, content] of outputs) {
   const full = join(root, path);
   let current = null;
@@ -297,10 +292,8 @@ for (const [path, content] of outputs) {
     current = readFileSync(full, 'utf8');
   } catch {}
   if (current === content) continue;
-  if (check) {
-    console.error(`${path} is out of date; run pnpm build`);
-    stale++;
-  } else {
+  if (check) report(`${path} is out of date; run pnpm build`);
+  else {
     mkdirSync(dirname(full), { recursive: true });
     writeFileSync(full, content);
   }
