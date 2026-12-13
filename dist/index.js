@@ -89,6 +89,7 @@ export const power = [["path",{"d":"M5 0h1v6h-1zM3 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1
 export const redo = [["path",{"d":"M7 1h1v1h-1zM8 2h1v1h-1zM3 3h7v1h-7zM2 4h1v1h-1zM8 4h1v1h-1zM1 5h1v3h-1zM7 5h1v1h-1zM2 8h1v1h-1zM3 9h4v1h-4z"}]];
 export const refresh = [["path",{"d":"M3 2h4v1h-4zM8 2h1v1h-1zM2 3h1v1h-1zM7 3h2v1h-2zM1 4h1v4h-1zM6 4h3v1h-3zM9 6h1v2h-1zM2 8h1v1h-1zM8 8h1v1h-1zM3 9h5v1h-5z"}]];
 export const repeat = [["path",{"d":"M7 0h1v1h-1zM8 1h1v1h-1zM2 2h8v1h-8zM1 3h1v2h-1zM8 3h1v1h-1zM7 4h1v1h-1zM3 6h1v1h-1zM9 6h1v2h-1zM2 7h1v1h-1zM1 8h8v1h-8zM2 9h1v1h-1zM3 10h1v1h-1z"}]];
+export const reply = [["path",{"d":"M4 1h1v1h-1zM3 2h1v1h-1zM2 3h1v1h-1zM1 4h6v1h-6zM2 5h1v1h-1zM7 5h1v1h-1zM3 6h1v1h-1zM8 6h1v1h-1zM4 7h1v1h-1zM9 7h1v3h-1z"}]];
 export const search = [["path",{"d":"M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v3h-1zM7 3h1v3h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3zM7 7h1v1h-1zM8 8h1v1h-1zM9 9h1v1h-1z"}]];
 export const send = [["path",{"d":"M1 1h1v1h-1zM1 2h3v1h-3zM1 3h1v2h-1zM4 3h2v1h-2zM6 4h2v1h-2zM1 5h4v1h-4zM8 5h2v1h-2zM1 6h1v2h-1zM6 6h2v1h-2zM4 7h2v1h-2zM1 8h3v1h-3zM1 9h1v1h-1z"}]];
 export const settings = [["path",{"d":"M5 1h1v1h-1zM2 2h1v1h-1zM4 2h3v1h-3zM8 2h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM1 5h2v1h-2zM4 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM4 8h3v1h-3zM8 8h1v1h-1zM5 9h1v1h-1z"}]];
@@ -202,6 +203,7 @@ export const icons = {
   "redo": redo,
   "refresh": refresh,
   "repeat": repeat,
+  "reply": reply,
   "search": search,
   "send": send,
   "settings": settings,
@@ -231,7 +233,7 @@ export const icons = {
   "x-circle": xCircle,
 };
 
-export const iconNames = ["activity","alert-circle","alert-triangle","archive","arrow-down","arrow-left","arrow-right","arrow-up","arrow-up-right","bell","bell-off","bolt","bookmark","bot","brain","browser","calendar","camera","check","check-circle","chevron-down","chevron-left","chevron-right","chevron-up","chevrons-up-down","circle","circle-dot","clock","close","cloud","code","copy","credit-card","cursor","download","edit","external","eye","eye-off","file","file-text","filter","folder","globe","grid","heart","help-circle","history","home","image","inbox","info","key","keyboard","link","list","loader","lock","log-out","mail","map-pin","menu","message","messages","mic","mic-off","minus","monitor","moon","more-horizontal","more-vertical","panel","paperclip","pause","phone","phone-off","play","plug","plus","power","redo","refresh","repeat","search","send","settings","share","sheet","shield","sidebar","sliders","sparkle","square","square-dot","star","stop","sun","terminal","trash","undo","unlock","upload","user","users","vault","video","volume","volume-off","wave","x-circle"];
+export const iconNames = ["activity","alert-circle","alert-triangle","archive","arrow-down","arrow-left","arrow-right","arrow-up","arrow-up-right","bell","bell-off","bolt","bookmark","bot","brain","browser","calendar","camera","check","check-circle","chevron-down","chevron-left","chevron-right","chevron-up","chevrons-up-down","circle","circle-dot","clock","close","cloud","code","copy","credit-card","cursor","download","edit","external","eye","eye-off","file","file-text","filter","folder","globe","grid","heart","help-circle","history","home","image","inbox","info","key","keyboard","link","list","loader","lock","log-out","mail","map-pin","menu","message","messages","mic","mic-off","minus","monitor","moon","more-horizontal","more-vertical","panel","paperclip","pause","phone","phone-off","play","plug","plus","power","redo","refresh","repeat","reply","search","send","settings","share","sheet","shield","sidebar","sliders","sparkle","square","square-dot","star","stop","sun","terminal","trash","undo","unlock","upload","user","users","vault","video","volume","volume-off","wave","x-circle"];
 
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

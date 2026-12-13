@@ -96,6 +96,7 @@ export declare const PowerIcon: IconComponent;
 export declare const RedoIcon: IconComponent;
 export declare const RefreshIcon: IconComponent;
 export declare const RepeatIcon: IconComponent;
+export declare const ReplyIcon: IconComponent;
 export declare const SearchIcon: IconComponent;
 export declare const SendIcon: IconComponent;
 export declare const SettingsIcon: IconComponent;
