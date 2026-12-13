@@ -19,7 +19,7 @@ The package is installed straight from GitHub (it is not on npm). `dist/` and `s
 on install.
 
 ```sh
-pnpm add github:yvescomputer/icons#v0.3.0
+pnpm add github:yvescomputer/icons#v0.4.0
 ```
 
 React is an optional peer dependency (18 or later), needed only for `@yvescomputer/icons/react`.
@@ -108,6 +108,7 @@ Icons are drawn as text. `icons/<name>.txt` (kebab-case) is 11 rows of 11 charac
 | `bolt` | `BoltIcon` | `bolt` |
 | `bookmark` | `BookmarkIcon` | `bookmark` |
 | `bot` | `BotIcon` | `bot` |
+| `brain` | `BrainIcon` | `brain` |
 | `browser` | `BrowserIcon` | `browser` |
 | `calendar` | `CalendarIcon` | `calendar` |
 | `camera` | `CameraIcon` | `camera` |
@@ -125,6 +126,7 @@ Icons are drawn as text. `icons/<name>.txt` (kebab-case) is 11 rows of 11 charac
 | `cloud` | `CloudIcon` | `cloud` |
 | `code` | `CodeIcon` | `code` |
 | `copy` | `CopyIcon` | `copy` |
+| `credit-card` | `CreditCardIcon` | `creditCard` |
 | `cursor` | `CursorIcon` | `cursor` |
 | `download` | `DownloadIcon` | `download` |
 | `edit` | `EditIcon` | `edit` |
@@ -139,6 +141,7 @@ Icons are drawn as text. `icons/<name>.txt` (kebab-case) is 11 rows of 11 charac
 | `grid` | `GridIcon` | `grid` |
 | `heart` | `HeartIcon` | `heart` |
 | `help-circle` | `HelpCircleIcon` | `helpCircle` |
+| `history` | `HistoryIcon` | `history` |
 | `home` | `HomeIcon` | `home` |
 | `image` | `ImageIcon` | `image` |
 | `inbox` | `InboxIcon` | `inbox` |
@@ -154,6 +157,7 @@ Icons are drawn as text. `icons/<name>.txt` (kebab-case) is 11 rows of 11 charac
 | `map-pin` | `MapPinIcon` | `mapPin` |
 | `menu` | `MenuIcon` | `menu` |
 | `message` | `MessageIcon` | `message` |
+| `messages` | `MessagesIcon` | `messages` |
 | `mic` | `MicIcon` | `mic` |
 | `mic-off` | `MicOffIcon` | `micOff` |
 | `minus` | `MinusIcon` | `minus` |
@@ -172,6 +176,7 @@ Icons are drawn as text. `icons/<name>.txt` (kebab-case) is 11 rows of 11 charac
 | `power` | `PowerIcon` | `power` |
 | `redo` | `RedoIcon` | `redo` |
 | `refresh` | `RefreshIcon` | `refresh` |
+| `repeat` | `RepeatIcon` | `repeat` |
 | `search` | `SearchIcon` | `search` |
 | `send` | `SendIcon` | `send` |
 | `settings` | `SettingsIcon` | `settings` |

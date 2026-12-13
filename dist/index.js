@@ -20,6 +20,7 @@ export const bellOff = [["path",{"d":"M0 0h1v1h-1zM1 1h1v1h-1zM4 1h3v1h-3zM2 2h1
 export const bolt = [["path",{"d":"M6 1h2v1h-2zM5 2h2v1h-2zM4 3h2v1h-2zM3 4h2v1h-2zM2 5h7v1h-7zM6 6h2v1h-2zM5 7h2v1h-2zM4 8h2v1h-2zM3 9h2v1h-2z"}]];
 export const bookmark = [["path",{"d":"M2 1h7v1h-7zM2 2h1v6h-1zM8 2h1v6h-1zM5 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM2 8h2v1h-2zM7 8h2v1h-2zM2 9h1v1h-1zM8 9h1v1h-1z"}]];
 export const bot = [["path",{"d":"M5 1h1v2h-1zM2 3h7v1h-7zM1 4h1v5h-1zM9 4h1v5h-1zM3 5h1v2h-1zM7 5h1v2h-1zM2 9h7v1h-7z"}]];
+export const brain = [["path",{"d":"M3 0h2v1h-2zM6 0h2v1h-2zM2 1h1v1h-1zM5 1h1v9h-1zM8 1h1v1h-1zM1 2h1v2h-1zM9 2h1v2h-1zM3 3h1v2h-1zM7 3h1v2h-1zM0 4h1v3h-1zM10 4h1v3h-1zM2 5h1v1h-1zM8 5h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM1 8h2v1h-2zM8 8h2v1h-2zM2 9h1v1h-1zM8 9h1v1h-1zM3 10h2v1h-2zM6 10h2v1h-2z"}]];
 export const browser = [["path",{"d":"M2 1h7v1h-7zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM1 3h9v1h-9zM1 4h1v5h-1zM9 4h1v5h-1zM2 9h7v1h-7z"}]];
 export const calendar = [["path",{"d":"M3 1h1v1h-1zM7 1h1v1h-1zM2 2h7v1h-7zM1 3h1v1h-1zM9 3h1v1h-1zM1 4h9v1h-9zM1 5h1v4h-1zM9 5h1v4h-1zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM2 9h7v1h-7z"}]];
 export const camera = [["path",{"d":"M4 2h3v1h-3zM2 3h7v1h-7zM1 4h1v5h-1zM9 4h1v5h-1zM5 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM5 7h1v1h-1zM2 9h7v1h-7z"}]];
@@ -37,6 +38,7 @@ export const close = [["path",{"d":"M2 2h1v1h-1zM8 2h1v1h-1zM3 3h1v1h-1zM7 3h1v1
 export const cloud = [["path",{"d":"M5 3h3v1h-3zM2 4h3v1h-3zM8 4h1v1h-1zM1 5h1v2h-1zM9 5h1v2h-1zM2 7h7v1h-7z"}]];
 export const code = [["path",{"d":"M3 2h1v1h-1zM6 2h2v1h-2zM2 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM5 4h1v3h-1zM9 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM3 8h2v1h-2zM7 8h1v1h-1z"}]];
 export const copy = [["path",{"d":"M2 1h5v1h-5zM1 2h1v5h-1zM7 2h1v1h-1zM4 3h5v1h-5zM3 4h1v3h-1zM9 4h1v5h-1zM2 7h2v1h-2zM3 8h1v1h-1zM4 9h5v1h-5z"}]];
+export const creditCard = [["path",{"d":"M1 2h9v1h-9zM0 3h1v1h-1zM10 3h1v1h-1zM0 4h11v1h-11zM0 5h1v3h-1zM10 5h1v3h-1zM2 6h3v1h-3zM1 8h9v1h-9z"}]];
 export const cursor = [["path",{"d":"M2 1h1v1h-1zM2 2h2v1h-2zM2 3h1v6h-1zM4 3h1v1h-1zM5 4h1v1h-1zM6 5h1v1h-1zM7 6h1v1h-1zM5 7h3v1h-3zM4 8h1v1h-1zM2 9h2v1h-2z"}]];
 export const download = [["path",{"d":"M5 1h1v5h-1zM2 4h1v1h-1zM8 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM4 6h3v1h-3zM5 7h1v1h-1zM1 9h9v1h-9z"}]];
 export const edit = [["path",{"d":"M7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM4 4h1v1h-1zM8 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM1 7h1v2h-1zM5 7h1v1h-1zM4 8h1v1h-1zM1 9h3v1h-3z"}]];
@@ -51,6 +53,7 @@ export const globe = [["path",{"d":"M3 1h5v1h-5zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1
 export const grid = [["path",{"d":"M2 1h2v1h-2zM7 1h2v1h-2zM1 2h1v2h-1zM4 2h1v2h-1zM6 2h1v2h-1zM9 2h1v2h-1zM2 4h2v1h-2zM7 4h2v1h-2zM2 6h2v1h-2zM7 6h2v1h-2zM1 7h1v2h-1zM4 7h1v2h-1zM6 7h1v2h-1zM9 7h1v2h-1zM2 9h2v1h-2zM7 9h2v1h-2z"}]];
 export const heart = [["path",{"d":"M2 2h2v1h-2zM7 2h2v1h-2zM1 3h1v3h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v3h-1zM5 4h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM5 9h1v1h-1z"}]];
 export const helpCircle = [["path",{"d":"M3 1h5v1h-5zM2 2h1v1h-1zM8 2h1v1h-1zM1 3h1v5h-1zM4 3h3v1h-3zM9 3h1v5h-1zM3 4h1v1h-1zM7 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM3 9h5v1h-5z"}]];
+export const history = [["path",{"d":"M4 1h4v1h-4zM1 2h1v1h-1zM3 2h1v1h-1zM8 2h1v1h-1zM1 3h2v1h-2zM9 3h1v5h-1zM1 4h3v1h-3zM5 4h1v2h-1zM1 6h1v2h-1zM6 6h1v1h-1zM2 8h1v1h-1zM8 8h1v1h-1zM3 9h5v1h-5z"}]];
 export const home = [["path",{"d":"M5 1h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM1 5h2v1h-2zM8 5h2v1h-2zM2 6h1v3h-1zM4 6h3v1h-3zM8 6h1v3h-1zM4 7h1v2h-1zM6 7h1v2h-1zM2 9h7v1h-7z"}]];
 export const image = [["path",{"d":"M2 1h7v1h-7zM1 2h1v6h-1zM9 2h1v6h-1zM6 3h2v2h-2zM5 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM1 8h2v1h-2zM8 8h2v1h-2zM2 9h7v1h-7z"}]];
 export const inbox = [["path",{"d":"M2 1h7v1h-7zM1 2h1v4h-1zM9 2h1v4h-1zM1 6h3v1h-3zM7 6h3v1h-3zM1 7h1v2h-1zM4 7h3v1h-3zM9 7h1v2h-1zM2 9h7v1h-7z"}]];
@@ -66,6 +69,7 @@ export const mail = [["path",{"d":"M2 2h7v1h-7zM1 3h2v1h-2zM8 3h2v1h-2zM1 4h1v4h
 export const mapPin = [["path",{"d":"M4 1h3v1h-3zM3 2h1v1h-1zM7 2h1v1h-1zM2 3h1v3h-1zM8 3h1v3h-1zM5 4h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM4 7h1v2h-1zM6 7h1v2h-1zM5 9h1v1h-1z"}]];
 export const menu = [["path",{"d":"M1 2h9v1h-9zM1 5h9v1h-9zM1 8h9v1h-9z"}]];
 export const message = [["path",{"d":"M2 1h7v1h-7zM1 2h1v5h-1zM9 2h1v5h-1zM2 7h7v1h-7zM3 8h1v1h-1zM2 9h1v1h-1z"}]];
+export const messages = [["path",{"d":"M1 1h6v1h-6zM0 2h1v3h-1zM7 2h1v3h-1zM9 3h1v1h-1zM10 4h1v3h-1zM1 5h6v1h-6zM2 6h1v1h-1zM1 7h1v1h-1zM4 7h6v1h-6zM8 8h1v1h-1zM9 9h1v1h-1z"}]];
 export const mic = [["path",{"d":"M4 1h3v1h-3zM3 2h1v3h-1zM7 2h1v3h-1zM1 4h1v2h-1zM9 4h1v2h-1zM4 5h3v1h-3zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h5v1h-5zM5 8h1v1h-1zM3 9h5v1h-5z"}]];
 export const micOff = [["path",{"d":"M0 0h1v1h-1zM1 1h1v1h-1zM4 1h3v1h-3zM2 2h1v1h-1zM7 2h1v3h-1zM3 3h1v1h-1zM1 4h1v2h-1zM4 4h1v1h-1zM9 4h1v2h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM3 7h3v1h-3zM7 7h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM3 9h5v1h-5zM9 9h1v1h-1zM10 10h1v1h-1z"}]];
 export const minus = [["path",{"d":"M2 5h7v1h-7z"}]];
@@ -84,6 +88,7 @@ export const plus = [["path",{"d":"M5 2h1v3h-1zM2 5h7v1h-7zM5 6h1v3h-1z"}]];
 export const power = [["path",{"d":"M5 0h1v6h-1zM3 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM8 2h1v1h-1zM1 3h1v5h-1zM9 3h1v5h-1zM2 8h1v1h-1zM8 8h1v1h-1zM3 9h5v1h-5z"}]];
 export const redo = [["path",{"d":"M7 1h1v1h-1zM8 2h1v1h-1zM3 3h7v1h-7zM2 4h1v1h-1zM8 4h1v1h-1zM1 5h1v3h-1zM7 5h1v1h-1zM2 8h1v1h-1zM3 9h4v1h-4z"}]];
 export const refresh = [["path",{"d":"M3 2h4v1h-4zM8 2h1v1h-1zM2 3h1v1h-1zM7 3h2v1h-2zM1 4h1v4h-1zM6 4h3v1h-3zM9 6h1v2h-1zM2 8h1v1h-1zM8 8h1v1h-1zM3 9h5v1h-5z"}]];
+export const repeat = [["path",{"d":"M7 0h1v1h-1zM8 1h1v1h-1zM2 2h8v1h-8zM1 3h1v2h-1zM8 3h1v1h-1zM7 4h1v1h-1zM3 6h1v1h-1zM9 6h1v2h-1zM2 7h1v1h-1zM1 8h8v1h-8zM2 9h1v1h-1zM3 10h1v1h-1z"}]];
 export const search = [["path",{"d":"M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v3h-1zM7 3h1v3h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3zM7 7h1v1h-1zM8 8h1v1h-1zM9 9h1v1h-1z"}]];
 export const send = [["path",{"d":"M1 1h1v1h-1zM1 2h3v1h-3zM1 3h1v2h-1zM4 3h2v1h-2zM6 4h2v1h-2zM1 5h4v1h-4zM8 5h2v1h-2zM1 6h1v2h-1zM6 6h2v1h-2zM4 7h2v1h-2zM1 8h3v1h-3zM1 9h1v1h-1z"}]];
 export const settings = [["path",{"d":"M5 1h1v1h-1zM2 2h1v1h-1zM4 2h3v1h-3zM8 2h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM1 5h2v1h-2zM4 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM4 8h3v1h-3zM8 8h1v1h-1zM5 9h1v1h-1z"}]];
@@ -128,6 +133,7 @@ export const icons = {
   "bolt": bolt,
   "bookmark": bookmark,
   "bot": bot,
+  "brain": brain,
   "browser": browser,
   "calendar": calendar,
   "camera": camera,
@@ -145,6 +151,7 @@ export const icons = {
   "cloud": cloud,
   "code": code,
   "copy": copy,
+  "credit-card": creditCard,
   "cursor": cursor,
   "download": download,
   "edit": edit,
@@ -159,6 +166,7 @@ export const icons = {
   "grid": grid,
   "heart": heart,
   "help-circle": helpCircle,
+  "history": history,
   "home": home,
   "image": image,
   "inbox": inbox,
@@ -174,6 +182,7 @@ export const icons = {
   "map-pin": mapPin,
   "menu": menu,
   "message": message,
+  "messages": messages,
   "mic": mic,
   "mic-off": micOff,
   "minus": minus,
@@ -192,6 +201,7 @@ export const icons = {
   "power": power,
   "redo": redo,
   "refresh": refresh,
+  "repeat": repeat,
   "search": search,
   "send": send,
   "settings": settings,
@@ -221,7 +231,7 @@ export const icons = {
   "x-circle": xCircle,
 };
 
-export const iconNames = ["activity","alert-circle","alert-triangle","archive","arrow-down","arrow-left","arrow-right","arrow-up","arrow-up-right","bell","bell-off","bolt","bookmark","bot","browser","calendar","camera","check","check-circle","chevron-down","chevron-left","chevron-right","chevron-up","chevrons-up-down","circle","circle-dot","clock","close","cloud","code","copy","cursor","download","edit","external","eye","eye-off","file","file-text","filter","folder","globe","grid","heart","help-circle","home","image","inbox","info","key","keyboard","link","list","loader","lock","log-out","mail","map-pin","menu","message","mic","mic-off","minus","monitor","moon","more-horizontal","more-vertical","panel","paperclip","pause","phone","phone-off","play","plug","plus","power","redo","refresh","search","send","settings","share","sheet","shield","sidebar","sliders","sparkle","square","square-dot","star","stop","sun","terminal","trash","undo","unlock","upload","user","users","vault","video","volume","volume-off","wave","x-circle"];
+export const iconNames = ["activity","alert-circle","alert-triangle","archive","arrow-down","arrow-left","arrow-right","arrow-up","arrow-up-right","bell","bell-off","bolt","bookmark","bot","brain","browser","calendar","camera","check","check-circle","chevron-down","chevron-left","chevron-right","chevron-up","chevrons-up-down","circle","circle-dot","clock","close","cloud","code","copy","credit-card","cursor","download","edit","external","eye","eye-off","file","file-text","filter","folder","globe","grid","heart","help-circle","history","home","image","inbox","info","key","keyboard","link","list","loader","lock","log-out","mail","map-pin","menu","message","messages","mic","mic-off","minus","monitor","moon","more-horizontal","more-vertical","panel","paperclip","pause","phone","phone-off","play","plug","plus","power","redo","refresh","repeat","search","send","settings","share","sheet","shield","sidebar","sliders","sparkle","square","square-dot","star","stop","sun","terminal","trash","undo","unlock","upload","user","users","vault","video","volume","volume-off","wave","x-circle"];
 
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

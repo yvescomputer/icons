@@ -3,7 +3,7 @@
 export type IconElement = 'path';
 /** An icon's shapes: element name and attributes, in whole pixels on an 11 by 11 grid. */
 export type IconNode = readonly (readonly [IconElement, Readonly<Record<string, string>>])[];
-export type IconName = "activity" | "alert-circle" | "alert-triangle" | "archive" | "arrow-down" | "arrow-left" | "arrow-right" | "arrow-up" | "arrow-up-right" | "bell" | "bell-off" | "bolt" | "bookmark" | "bot" | "browser" | "calendar" | "camera" | "check" | "check-circle" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "chevrons-up-down" | "circle" | "circle-dot" | "clock" | "close" | "cloud" | "code" | "copy" | "cursor" | "download" | "edit" | "external" | "eye" | "eye-off" | "file" | "file-text" | "filter" | "folder" | "globe" | "grid" | "heart" | "help-circle" | "home" | "image" | "inbox" | "info" | "key" | "keyboard" | "link" | "list" | "loader" | "lock" | "log-out" | "mail" | "map-pin" | "menu" | "message" | "mic" | "mic-off" | "minus" | "monitor" | "moon" | "more-horizontal" | "more-vertical" | "panel" | "paperclip" | "pause" | "phone" | "phone-off" | "play" | "plug" | "plus" | "power" | "redo" | "refresh" | "search" | "send" | "settings" | "share" | "sheet" | "shield" | "sidebar" | "sliders" | "sparkle" | "square" | "square-dot" | "star" | "stop" | "sun" | "terminal" | "trash" | "undo" | "unlock" | "upload" | "user" | "users" | "vault" | "video" | "volume" | "volume-off" | "wave" | "x-circle";
+export type IconName = "activity" | "alert-circle" | "alert-triangle" | "archive" | "arrow-down" | "arrow-left" | "arrow-right" | "arrow-up" | "arrow-up-right" | "bell" | "bell-off" | "bolt" | "bookmark" | "bot" | "brain" | "browser" | "calendar" | "camera" | "check" | "check-circle" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "chevrons-up-down" | "circle" | "circle-dot" | "clock" | "close" | "cloud" | "code" | "copy" | "credit-card" | "cursor" | "download" | "edit" | "external" | "eye" | "eye-off" | "file" | "file-text" | "filter" | "folder" | "globe" | "grid" | "heart" | "help-circle" | "history" | "home" | "image" | "inbox" | "info" | "key" | "keyboard" | "link" | "list" | "loader" | "lock" | "log-out" | "mail" | "map-pin" | "menu" | "message" | "messages" | "mic" | "mic-off" | "minus" | "monitor" | "moon" | "more-horizontal" | "more-vertical" | "panel" | "paperclip" | "pause" | "phone" | "phone-off" | "play" | "plug" | "plus" | "power" | "redo" | "refresh" | "repeat" | "search" | "send" | "settings" | "share" | "sheet" | "shield" | "sidebar" | "sliders" | "sparkle" | "square" | "square-dot" | "star" | "stop" | "sun" | "terminal" | "trash" | "undo" | "unlock" | "upload" | "user" | "users" | "vault" | "video" | "volume" | "volume-off" | "wave" | "x-circle";
 
 /** Pixels per side of every icon (11). */
 export declare const gridSize: number;
@@ -23,6 +23,7 @@ export declare const bellOff: IconNode;
 export declare const bolt: IconNode;
 export declare const bookmark: IconNode;
 export declare const bot: IconNode;
+export declare const brain: IconNode;
 export declare const browser: IconNode;
 export declare const calendar: IconNode;
 export declare const camera: IconNode;
@@ -40,6 +41,7 @@ export declare const close: IconNode;
 export declare const cloud: IconNode;
 export declare const code: IconNode;
 export declare const copy: IconNode;
+export declare const creditCard: IconNode;
 export declare const cursor: IconNode;
 export declare const download: IconNode;
 export declare const edit: IconNode;
@@ -54,6 +56,7 @@ export declare const globe: IconNode;
 export declare const grid: IconNode;
 export declare const heart: IconNode;
 export declare const helpCircle: IconNode;
+export declare const history: IconNode;
 export declare const home: IconNode;
 export declare const image: IconNode;
 export declare const inbox: IconNode;
@@ -69,6 +72,7 @@ export declare const mail: IconNode;
 export declare const mapPin: IconNode;
 export declare const menu: IconNode;
 export declare const message: IconNode;
+export declare const messages: IconNode;
 export declare const mic: IconNode;
 export declare const micOff: IconNode;
 export declare const minus: IconNode;
@@ -87,6 +91,7 @@ export declare const plus: IconNode;
 export declare const power: IconNode;
 export declare const redo: IconNode;
 export declare const refresh: IconNode;
+export declare const repeat: IconNode;
 export declare const search: IconNode;
 export declare const send: IconNode;
 export declare const settings: IconNode;
